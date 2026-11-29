@@ -24,3 +24,5 @@
 
 ## Note per esercizio v0.2 per 30/11/26
 > Fermarsi a _Consegna 1_ / _Pagina 5_
+<img width="624" height="108" alt="image" src="https://github.com/user-attachments/assets/3ec4db50-89f3-4cb7-ad4c-fdb563e2567e" />
+
