@@ -1,0 +1,13 @@
+name: Controllo
+
+on: [push, pull_request]
+
+jobs:
+  controllo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Controllo sintassi PHP
+        run: find . -name "*.php" -print0 | xargs -0 -r -n1 php -l
+      - name: Controllo JSON
+        run: find . -name "*.json" -print0 | xargs -0 -r -n1 python3 -m json.tool
