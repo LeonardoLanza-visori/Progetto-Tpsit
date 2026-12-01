@@ -14,7 +14,13 @@
   <h2>Dettaglio libro</h2>
   <div id="dettaglio"></div>
 </section>
+<section>
+  <h2>Libri per categoria</h2>
+  <table id="categorie"></table>
+</section>
 <script>
+let richiestaElenco = 0;
+
 function escapi(testo) {
   return String(testo)
     .replace(/&/g, '&amp;')
@@ -31,9 +37,18 @@ function rigaLibro(l) {
   return `<tr><td>${escapi(l.id)}</td><td>${escapi(l.titolo)}</td><td>${escapi(l.autore)}</td><td>${escapi(l.anno)}</td><td>${escapi(l.pagine)}</td><td>${l.disponibile ? 'sì' : 'no'}</td><td>${escapi(l.generi.join(', '))}</td></tr>`;
 }
 
+function intestazioneCategorie() {
+  return '<tr><th>Categoria</th><th>Libri</th><th>Disponibili</th></tr>';
+}
+
+function rigaCategoria(c) {
+  return `<tr><td>${escapi(c.categoria)}</td><td>${escapi(c.libri)}</td><td>${escapi(c.disponibili)}</td></tr>`;
+}
+
 async function carica() {
   const messaggio = document.getElementById('messaggio');
   messaggio.textContent = '';
+  const numero = ++richiestaElenco;
   const autore = document.getElementById('autore').value.trim();
   try {
     const risposta = await fetch('api.php?autore=' + encodeURIComponent(autore));
@@ -41,14 +56,19 @@ async function carica() {
       throw new Error('HTTP ' + risposta.status);
     }
     const libri = await risposta.json();
-    document.getElementById('tabella').innerHTML =
-      intestazioneTabella() + libri.map(rigaLibro).join('');
 
     const rispostaStat = await fetch('api.php?stat=pagine');
     if (!rispostaStat.ok) {
       throw new Error('HTTP ' + rispostaStat.status);
     }
     const s = await rispostaStat.json();
+
+    // Se nel frattempo è partita una ricerca più recente, questa risposta non va mostrata
+    if (numero !== richiestaElenco) {
+      return;
+    }
+    document.getElementById('tabella').innerHTML =
+      intestazioneTabella() + libri.map(rigaLibro).join('');
     document.getElementById('stat').textContent =
       'Libri nel catalogo: ' + s.totale + ' - pagine medie: ' + s.pagine_medie;
   } catch (errore) {
@@ -63,8 +83,8 @@ async function caricaDettaglio() {
   const id = document.getElementById('idLibro').value.trim();
   messaggio.textContent = '';
   dettaglio.innerHTML = '';
-  if (!id) {
-    messaggio.textContent = 'Inserisci l’ID del libro.';
+  if (!/^[1-9]\d*$/.test(id)) {
+    messaggio.textContent = 'Inserisci un ID numerico (intero positivo).';
     return;
   }
 
@@ -85,7 +105,24 @@ async function caricaDettaglio() {
   }
 }
 
+async function caricaCategorie() {
+  const messaggio = document.getElementById('messaggio');
+  try {
+    const risposta = await fetch('api.php?conteggio=categorie');
+    if (!risposta.ok) {
+      throw new Error('HTTP ' + risposta.status);
+    }
+    const dati = await risposta.json();
+    document.getElementById('categorie').innerHTML =
+      intestazioneCategorie() + dati.categorie.map(rigaCategoria).join('');
+  } catch (errore) {
+    console.error('Errore durante il conteggio per categoria:', errore);
+    messaggio.textContent = 'Impossibile caricare il conteggio per categoria. Riprova.';
+  }
+}
+
 carica();
+caricaCategorie();
 </script>
 </body>
 </html>
