@@ -26,3 +26,7 @@
 > Fermarsi a _Consegna 1_ / _Pagina 5_
 <img width="624" height="108" alt="image" src="https://github.com/user-attachments/assets/3ec4db50-89f3-4cb7-ad4c-fdb563e2567e" />
 
+> Parte 5 esercizio v0.2
+<img width="628" height="167" alt="image" src="https://github.com/user-attachments/assets/03312413-d968-44f8-bd21-7817179df5ab" />
+
+
