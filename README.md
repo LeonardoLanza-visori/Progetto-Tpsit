@@ -32,9 +32,9 @@
 ## Apache e HTTPS _(esercizio 09/12 - Eseguito fino a esercizio 2)_
 > Lavorare in C:\xampp\htdocs\TPSIT, con il contenuto di v0.2
 
-1. Richiedo elenco (index.html) --> ::1 - - [09/Dec/2026:13:10:35 +0100] "GET /TPSIT/api.php?stat=pagine HTTP/1.1" 200 32 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+1. Richiedo elenco (index.html) --> _::1 - - [09/Dec/2026:13:10:35 +0100] "GET /TPSIT/api.php?stat=pagine HTTP/1.1" 200 32 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"_
 
-2. Richiedo ID 1 --> ::1 - - [09/Dec/2026:13:12:03 +0100] "GET /TPSIT/api.php?id=1 HTTP/1.1" 200 137 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+2. Richiedo ID 1 --> _::1 - - [09/Dec/2026:13:12:03 +0100] "GET /TPSIT/api.php?id=1 HTTP/1.1" 200 137 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"_
 
-3. Richiedo ID 16 (404) --> ::1 - - [09/Dec/2026:13:12:43 +0100] "GET /TPSIT/api.php?id=16 HTTP/1.1" 404 30 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+3. Richiedo ID 16 (404) --> _::1 - - [09/Dec/2026:13:12:43 +0100] "GET /TPSIT/api.php?id=16 HTTP/1.1" 404 30 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"_
 
