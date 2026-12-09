@@ -29,7 +29,7 @@
 > Parte 5 esercizio v0.2
 <img width="628" height="167" alt="image" src="https://github.com/user-attachments/assets/03312413-d968-44f8-bd21-7817179df5ab" />
 
-## Apache e HTTPS (esercizio 09/12)
+## Apache e HTTPS _(esercizio 09/12 - Eseguito fino a esercizio 2)_
 > Richiedo elenco (index.html) --> ::1 - - [09/Dec/2026:13:10:35 +0100] "GET /TPSIT/api.php?stat=pagine HTTP/1.1" 200 32 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
 
 > Richiedo ID 1 --> ::1 - - [09/Dec/2026:13:12:03 +0100] "GET /TPSIT/api.php?id=1 HTTP/1.1" 200 137 "http://localhost/TPSIT/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
