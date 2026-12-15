@@ -55,13 +55,8 @@ Terminando il _servizio dati_ mentre _servizio app_ è in esecuzione e eseguendo
 ## Documentazione dell'architettura di v0.3 - 15/12
 | __Servizio__ | __Come si avvia__ | __Porta__ | __Cosa fa__ |
 | :----------- | :---------------- | :-------- | :---------- |
-| Servizio dati | C:\xampp\php\php.exe -S localhost:8001 -t servizio_dati | 8001 | Conosce e visualizza dati.json in base a cosa riceve:
-1. Se non riceve nulla restituisce tutto dati.json
-2. Se riceve __id__ allora restituisce il libro con l'id corrispondente (400 se id invalido, 404 se libro con __id__ insistente)
-3. Se riceve __autore__ allora restituisce il/i libro/i con l'autore corrispondente/i (non implementato codice errore) |
-| Servizio app | C:\xampp\php\php.exe -S localhost:8002 -t servizio_app | 8002 | Chiede i dati attraverso HTTP e restituisce:
-1. Il numero totale di libri, la media di pagine, il numero di libri per ogni genere. Inoltre ordina i generi dal più frequente al meno frequente; a parità di conteggio, li ordina alfabeticamente.
-2. Se il servizio non risponde allora __502 (Bad GW)__ |
+| Servizio dati | C:\xampp\php\php.exe -S localhost:8001 -t servizio_dati | 8001 | Conosce e visualizza dati.json in base a cosa riceve: 1. Se non riceve nulla restituisce tutto dati.json 2. Se riceve __id__ allora restituisce il libro con l'id corrispondente (400 se id invalido, 404 se libro con __id__ insistente) 3. Se riceve __autore__ allora restituisce il/i libro/i con l'autore corrispondente/i (non implementato codice errore) |
+| Servizio app | C:\xampp\php\php.exe -S localhost:8002 -t servizio_app | 8002 | Chiede i dati attraverso HTTP e restituisce: 1. Il numero totale di libri, la media di pagine, il numero di libri per ogni genere. Inoltre ordina i generi dal più frequente al meno frequente; a parità di conteggio, li ordina alfabeticamente. 2. Se il servizio non risponde allora __502 (Bad GW)__ |
 
 ### Schema con le frecce delle richieste (Documentazione dell'architettura di v0.3)
 Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
