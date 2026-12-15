@@ -59,11 +59,16 @@ Terminando il _servizio dati_ mentre _servizio app_ è in esecuzione e eseguendo
 | Servizio app | C:\xampp\php\php.exe -S localhost:8002 -t servizio_app | 8002 | Chiede i dati attraverso HTTP e restituisce: 1. Il numero totale di libri, la media di pagine, il numero di libri per ogni genere. Inoltre ordina i generi dal più frequente al meno frequente; a parità di conteggio, li ordina alfabeticamente. 2. Se il servizio non risponde allora __502 (Bad GW)__ |
 
 ### Schema con le frecce delle richieste (Documentazione dell'architettura di v0.3)
+
+```text
 Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
-                              |                     |
-                              |                     |
-                              v                     v
-                       JSON (app.php) (<------) JSON (dati.php)
+
+                  |                                |
+                  |                                |
+                  v                                v
+             JSON (app.php) (<------)         JSON (dati.php)
+```
+
 
 ### Tabella di endpoint (Documentazione dell'architettura di v0.3)
 | __Servizio__ | __Richiesta__ | __Risposta__ | __Codici possibili__ |
