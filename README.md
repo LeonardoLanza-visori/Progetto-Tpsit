@@ -78,6 +78,6 @@ Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
 | dati | GET /dati.php?autore=anyValid ( $_GET['autore'] ) | I libri con autore corrispondente | 200, [] (Nessun codice di errore previsto, dato che l'autore potrebbe non esserci) |
 | app | GET /app.php | # totale libri, Media pagine, # libri x genere | 200, 502, 502 |
 
->Mancante domanda 3 - Documentazione dell'architettura di v0.3
+> Dopo aver avviato i due servizi con avvia.bat, premendo Cerca nel browser index.html esegue carica() e invia in parallelo richieste a http://localhost:8001/dati.php e http://localhost:8002/app.php. dati.php legge dati.json e restituisce il risultato in JSON; app.php richiede al servizio dati l’elenco completo e calcola le statistiche. JavaScript converte le risposte JSON e aggiorna la tabella dei libri, le statistiche e la tabella dei generi.
 
 > Nel caso _servizio dati_ non risponda viene gestito con codice 502 (riga 37 a 44 app.php), si gestisce sia la casistica "Servizio dati non raggiungibile" sia "Risposta non valida dal servizio dati"
