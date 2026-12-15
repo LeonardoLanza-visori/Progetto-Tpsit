@@ -51,3 +51,33 @@ Terminando il _servizio dati_ mentre _servizio app_ è in esecuzione e eseguendo
 > 
 > {"errore":"Servizio dati non raggiungibile"}
 > ```
+
+## Documentazione dell'architettura di v0.3 - 15/12
+| __Servizio__ | __Come si avvia__ | __Porta__ | __Cosa fa__ |
+|:-------------|:----------|:------------|
+| Servizio dati | C:\xampp\php\php.exe -S localhost:8001 -t servizio_dati | 8001 | Conosce e visualizza dati.json in base a cosa riceve:
+1. Se non riceve nulla restituisce tutto dati.json
+2. Se riceve __id__ allora restituisce il libro con l'id corrispondente (400 se id invalido, 404 se libro con __id__ insistente)
+3. Se riceve __autore__ allora restituisce il/i libro/i con l'autore corrispondente/i (non implementato codice errore) |
+| Servizio app | C:\xampp\php\php.exe -S localhost:8002 -t servizio_app | 8002 | Chiede i dati attraverso HTTP e restituisce:
+1. Il numero totale di libri, la media di pagine, il numero di libri per ogni genere. Inoltre ordina i generi dal più frequente al meno frequente; a parità di conteggio, li ordina alfabeticamente.
+2. Se il servizio non risponde allora __502 (Bad GW)__ |
+
+### Schema con le frecce delle richieste (Documentazione dell'architettura di v0.3)
+Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
+                              |                     |
+                              |                     |
+                              v                     v
+                       JSON (app.php) (<------) JSON (dati.php)
+
+### Tabella di endpoint (Documentazione dell'architettura di v0.3)
+| __Servizio__ | __Richiesta__ | __Risposta__ | __Codici possibili__ |
+|:-------------|:--------------|:-------------|:---------------------|
+| dati | GET /dati.php | Elenco in JSON | 200, 500, 500 | 
+| dati | GET /dati.php?id=anyValid ( $_GET['id'] ) | Un libro con id corrispondente | 200, 400, 404 |
+| dati | GET /dati.php?autore=anyValid ( $_GET['autore'] ) | I libri con autore corrispondente | 200, [] (Nessun codice di errore previsto, dato che l'autore potrebbe non esserci) |
+| app | GET /app.php | # totale libri, Media pagine, # libri x genere | 200, 502, 502 |
+
+>Mancante domanda 3 - Documentazione dell'architettura di v0.3
+
+> Nel caso _servizio dati_ non risponda viene gestito con codice 502 (riga 37 a 44 app.php), si gestisce sia la casistica "Servizio dati non raggiungibile" sia "Risposta non valida dal servizio dati"
