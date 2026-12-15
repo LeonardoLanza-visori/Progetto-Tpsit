@@ -1,27 +1,31 @@
 <?php
-// Servizio 2 (porta 8002): non ha i dati, li chiede al servizio 1 via HTTP
+// Servizio app (porta 8002) v0.3: non ha i dati, li chiede al servizio dati
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
-$risposta = @file_get_contents('http://localhost:8001/dati.php');
-if ($risposta === false) {
-    http_response_code(502);
-    echo json_encode(['errore' => 'Servizio dati non raggiungibile']);
+function rispondi($dati, $codice = 200) {
+    http_response_code($codice);
+    echo json_encode($dati, JSON_UNESCAPED_UNICODE);
     exit;
 }
-$libri = json_decode($risposta, true);
 
-// logica del servizio 2: statistiche
-$tot = 0;
-$disponibili = 0;
-foreach ($libri as $l) {
-    $tot = $tot + $l['pagine'];
-    if ($l['disponibile']) {
-        $disponibili = $disponibili + 1;
-    }
+$risposta = @file_get_contents('http://localhost:8001/dati.php');
+if ($risposta === false) {
+    rispondi(['errore' => 'Servizio dati non raggiungibile'], 502);
 }
-echo json_encode([
-    'totale'       => count($libri),
-    'pagine_medie' => round($tot / count($libri)),
-    'disponibili'  => $disponibili,
+$libri = json_decode($risposta, true);
+if (!is_array($libri) || isset($libri['errore'])) {
+    rispondi(['errore' => 'Risposta non valida dal servizio dati'], 502);
+}
+
+// Statistica del progetto: totale dei libri e pagine medie
+$totale = count($libri);
+$tot = 0;
+foreach ($libri as $l) {
+    $tot += $l['pagine'];
+}
+
+rispondi([
+    'totale'       => $totale,
+    'pagine_medie' => $totale > 0 ? (int) round($tot / $totale) : 0,
 ]);

@@ -1,17 +1,99 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><title>Biblioteca v0.3</title></head>
+<html lang="it">
+<head><meta charset="utf-8"><title>Biblioteca v0.3</title>
+<style>body{font-family:sans-serif;margin:2em}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}section{margin-top:1em}</style>
+</head>
 <body>
 <h1>Biblioteca</h1>
+<p>Autore: <input id="autore"> <button type="button" onclick="carica()">Cerca</button></p>
+<p>ID libro: <input id="idLibro" type="number" min="1"> <button type="button" onclick="caricaDettaglio()">Dettaglio</button></p>
+<p id="messaggio" role="status" aria-live="polite"></p>
 <p id="stat">Caricamento...</p>
-<ul id="elenco"></ul>
+<table id="tabella"></table>
+<section>
+  <h2>Dettaglio libro</h2>
+  <div id="dettaglio"></div>
+</section>
 <script>
-async function avvia() {
-  const s = await (await fetch('app.php')).json();
-  document.getElementById('stat').textContent =
-    s.totale + ' libri, ' + s.disponibili + ' disponibili, pagine medie ' + s.pagine_medie;
-  const libri = await (await fetch('http://localhost:8001/dati.php')).json();
-  document.getElementById('elenco').innerHTML = libri.map(l => `<li>${l.titolo} - ${l.autore}</li>`).join('');
+// Il servizio dati risponde su questa porta
+const URL_DATI = 'http://localhost:8001/dati.php';
+
+let richiestaElenco = 0;
+
+function escapi(testo) {
+  return String(testo)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 }
-avvia();
+
+function intestazioneTabella() {
+  return '<tr><th>ID</th><th>Titolo</th><th>Autore</th><th>Anno</th><th>Pagine</th><th>Disponibile</th><th>Generi</th></tr>';
+}
+
+function rigaLibro(l) {
+  return `<tr><td>${escapi(l.id)}</td><td>${escapi(l.titolo)}</td><td>${escapi(l.autore)}</td><td>${escapi(l.anno)}</td><td>${escapi(l.pagine)}</td><td>${l.disponibile ? 'sì' : 'no'}</td><td>${escapi(l.generi.join(', '))}</td></tr>`;
+}
+
+async function leggi(risposta) {
+  if (!risposta.ok) {
+    throw new Error('HTTP ' + risposta.status);
+  }
+  return risposta.json();
+}
+
+async function carica() {
+  const messaggio = document.getElementById('messaggio');
+  messaggio.textContent = '';
+  const numero = ++richiestaElenco;
+  const autore = document.getElementById('autore').value.trim();
+  try {
+    const [libri, s] = await Promise.all([
+      fetch(URL_DATI + '?autore=' + encodeURIComponent(autore)).then(leggi),
+      fetch('app.php').then(leggi)
+    ]);
+
+    // Se nel frattempo è partita una ricerca più recente, questa risposta non va mostrata
+    if (numero !== richiestaElenco) {
+      return;
+    }
+    document.getElementById('tabella').innerHTML =
+      intestazioneTabella() + libri.map(rigaLibro).join('');
+    document.getElementById('stat').textContent =
+      'Libri nel catalogo: ' + s.totale + ' - pagine medie: ' + s.pagine_medie;
+  } catch (errore) {
+    console.error('Errore durante il caricamento del catalogo:', errore);
+    messaggio.textContent = 'Impossibile caricare il catalogo. Verifica che i servizi siano attivi.';
+  }
+}
+
+async function caricaDettaglio() {
+  const messaggio = document.getElementById('messaggio');
+  const dettaglio = document.getElementById('dettaglio');
+  const id = document.getElementById('idLibro').value.trim();
+  messaggio.textContent = '';
+  dettaglio.innerHTML = '';
+  if (!/^[1-9]\d*$/.test(id)) {
+    messaggio.textContent = 'Inserisci un ID numerico (intero positivo).';
+    return;
+  }
+
+  try {
+    const risposta = await fetch(URL_DATI + '?id=' + encodeURIComponent(id));
+    if (risposta.status === 404) {
+      messaggio.textContent = 'Errore 404: libro non trovato.';
+      return;
+    }
+    const libro = await leggi(risposta);
+    dettaglio.innerHTML = '<table>' + intestazioneTabella() + rigaLibro(libro) + '</table>';
+  } catch (errore) {
+    console.error('Errore durante il caricamento del dettaglio:', errore);
+    messaggio.textContent = 'Impossibile caricare il dettaglio del libro. Riprova.';
+  }
+}
+
+carica();
 </script>
-</body></html>
+</body>
+</html>
