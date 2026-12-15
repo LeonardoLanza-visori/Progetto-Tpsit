@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "titolo": "Il nome della rosa",
+    "autore": "Umberto Eco",
+    "anno": 1980,
+    "pagine": 512,
+    "disponibile": true,
+    "generi": [
+      "giallo",
+      "narrativa"
+    ]
+  },
+  {
+    "id": 2,
+    "titolo": "Il piccolo principe",
+    "autore": "Antoine de Saint-Exupéry",
+    "anno": 1943,
+    "pagine": 96,
+    "disponibile": true,
+    "generi": [
+      "ragazzi",
+      "fantasy"
+    ]
+  },
+  {
+    "id": 3,
+    "titolo": "Orgoglio e pregiudizio",
+    "autore": "Jane Austen",
+    "anno": 1813,
+    "pagine": 432,
+    "disponibile": false,
+    "generi": [
+      "romantico",
+      "narrativa"
+    ]
+  },
+  {
+    "id": 4,
+    "titolo": "Una breve storia del tempo",
+    "autore": "Stephen Hawking",
+    "anno": 1988,
+    "pagine": 212,
+    "disponibile": true,
+    "generi": [
+      "saggistica"
+    ]
+  },
+  {
+    "id": 5,
+    "titolo": "Matilda",
+    "autore": "Roald Dahl",
+    "anno": 1988,
+    "pagine": 240,
+    "disponibile": true,
+    "generi": [
+      "ragazzi"
+    ]
+  },
+  {
+    "id": 6,
+    "titolo": "L'isola del tesoro",
+    "autore": "Robert Louis Stevenson",
+    "anno": 1883,
+    "pagine": 330,
+    "disponibile": false,
+    "generi": [
+      "narrativa",
+      "avventura"
+    ]
+  },
+  {
+    "id": 7,
+    "titolo": "Il signore degli anelli",
+    "autore": "J. R. R. Tolkien",
+    "anno": 1954,
+    "pagine": 1178,
+    "disponibile": true,
+    "generi": [
+      "fantasy",
+      "avventura"
+    ]
+  },
+  {
+    "id": 8,
+    "titolo": "Assassinio sull'Orient Express",
+    "autore": "Agatha Christie",
+    "anno": 1934,
+    "pagine": 288,
+    "disponibile": true,
+    "generi": [
+      "giallo"
+    ]
+  },
+  {
+    "id": 9,
+    "titolo": "Il talento",
+    "autore": "Chiara Longo",
+    "anno": 2016,
+    "pagine": 150,
+    "disponibile": true,
+    "generi": [
+      "cucina"
+    ]
+  },
+  {
+    "id": 10,
+    "titolo": "Il codice da Vinci",
+    "autore": "Dan Brown",
+    "anno": 2003,
+    "pagine": 480,
+    "disponibile": false,
+    "generi": [
+      "giallo",
+      "avventura"
+    ]
+  },
+  {
+    "id": 11,
+    "titolo": "Cent'anni di solitudine",
+    "autore": "Gabriel García Márquez",
+    "anno": 1967,
+    "pagine": 471,
+    "disponibile": true,
+    "generi": [
+      "romantico",
+      "narrativa"
+    ]
+  },
+  {
+    "id": 12,
+    "titolo": "Sapiens",
+    "autore": "Yuval Noah Harari",
+    "anno": 2011,
+    "pagine": 512,
+    "disponibile": true,
+    "generi": [
+      "saggistica"
+    ]
+  },
+  {
+    "id": 13,
+    "titolo": "Harry Potter e la pietra filosofale",
+    "autore": "J. K. Rowling",
+    "anno": 1997,
+    "pagine": 309,
+    "disponibile": false,
+    "generi": [
+      "ragazzi",
+      "fantasy"
+    ]
+  },
+  {
+    "id": 14,
+    "titolo": "Dieci piccoli indiani",
+    "autore": "Agatha Christie",
+    "anno": 1939,
+    "pagine": 264,
+    "disponibile": true,
+    "generi": [
+      "giallo"
+    ]
+  },
+  {
+    "id": 15,
+    "titolo": "Il giro del mondo in 80 giorni",
+    "autore": "Jules Verne",
+    "anno": 1873,
+    "pagine": 288,
+    "disponibile": true,
+    "generi": [
+      "avventura",
+      "saggistica"
+    ]
+  }
+]
