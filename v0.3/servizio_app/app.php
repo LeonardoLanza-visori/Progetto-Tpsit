@@ -9,6 +9,31 @@ function rispondi($dati, $codice = 200) {
     exit;
 }
 
+function conteggioPerGenere($libri) {
+    $conteggi = [];
+    foreach ($libri as $libro) {
+        foreach ($libro['generi'] as $genere) {
+            if (!isset($conteggi[$genere])) {
+                $conteggi[$genere] = 0;
+            }
+            $conteggi[$genere]++;
+        }
+    }
+
+    $risultato = [];
+    foreach ($conteggi as $genere => $conteggio) {
+        $risultato[] = ['genere' => $genere, 'libri' => $conteggio];
+    }
+    usort($risultato, function ($a, $b) {
+        if ($a['libri'] !== $b['libri']) {
+            return $b['libri'] - $a['libri'];
+        }
+        return strcmp($a['genere'], $b['genere']);
+    });
+
+    return $risultato;
+}
+
 $risposta = @file_get_contents('http://localhost:8001/dati.php');
 if ($risposta === false) {
     rispondi(['errore' => 'Servizio dati non raggiungibile'], 502);
@@ -26,6 +51,7 @@ foreach ($libri as $l) {
 }
 
 rispondi([
-    'totale'       => $totale,
-    'pagine_medie' => $totale > 0 ? (int) round($tot / $totale) : 0,
+    'totale'           => $totale,
+    'pagine_medie'     => $totale > 0 ? (int) round($tot / $totale) : 0,
+    'libri_per_genere' => conteggioPerGenere($libri),
 ]);

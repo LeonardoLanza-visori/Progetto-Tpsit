@@ -11,6 +11,10 @@
 <p id="stat">Caricamento...</p>
 <table id="tabella"></table>
 <section>
+  <h2>Libri per genere</h2>
+  <table id="generi"></table>
+</section>
+<section>
   <h2>Dettaglio libro</h2>
   <div id="dettaglio"></div>
 </section>
@@ -62,6 +66,11 @@ async function carica() {
       intestazioneTabella() + libri.map(rigaLibro).join('');
     document.getElementById('stat').textContent =
       'Libri nel catalogo: ' + s.totale + ' - pagine medie: ' + s.pagine_medie;
+    document.getElementById('generi').innerHTML =
+      '<tr><th>Genere</th><th>Numero libri</th></tr>' +
+      s.libri_per_genere.map(function (elemento) {
+        return `<tr><td>${escapi(elemento.genere)}</td><td>${escapi(elemento.libri)}</td></tr>`;
+      }).join('');
   } catch (errore) {
     console.error('Errore durante il caricamento del catalogo:', errore);
     messaggio.textContent = 'Impossibile caricare il catalogo. Verifica che i servizi siano attivi.';
