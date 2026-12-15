@@ -54,7 +54,7 @@ Terminando il _servizio dati_ mentre _servizio app_ è in esecuzione e eseguendo
 
 ## Documentazione dell'architettura di v0.3 - 15/12
 | __Servizio__ | __Come si avvia__ | __Porta__ | __Cosa fa__ |
-|:-------------|:----------|:------------|
+| :----------- | :---------------- | :-------- | :---------- |
 | Servizio dati | C:\xampp\php\php.exe -S localhost:8001 -t servizio_dati | 8001 | Conosce e visualizza dati.json in base a cosa riceve:
 1. Se non riceve nulla restituisce tutto dati.json
 2. Se riceve __id__ allora restituisce il libro con l'id corrispondente (400 se id invalido, 404 se libro con __id__ insistente)
