@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Biblioteca v0.3</title></head>
+<body>
+<h1>Biblioteca</h1>
+<p id="stat">Caricamento...</p>
+<ul id="elenco"></ul>
+<script>
+async function avvia() {
+  const s = await (await fetch('app.php')).json();
+  document.getElementById('stat').textContent =
+    s.totale + ' libri, ' + s.disponibili + ' disponibili, pagine medie ' + s.pagine_medie;
+  const libri = await (await fetch('http://localhost:8001/dati.php')).json();
+  document.getElementById('elenco').innerHTML = libri.map(l => `<li>${l.titolo} - ${l.autore}</li>`).join('');
+}
+avvia();
+</script>
+</body></html>
