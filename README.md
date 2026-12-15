@@ -66,7 +66,7 @@ Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
                   |                                |
                   |                                |
                   v                                v
-             JSON (app.php) (<------)         JSON (dati.php)
+             JSON (app.php)     (<------)    JSON (dati.php)
 ```
 
 
