@@ -10,7 +10,7 @@
 | _git status_ | Mostra che cosa è cambiato | 
 | _git add FILE_ | Prepara il file per il commt | 
 | _git commit -m "..."_ | Salva nella cronologia |
-| _git push | Invia su GitHub |
+| _git push_ | Invia su GitHub |
 | _git pull_ | Riceve da GitHub |
 | _git switch -c NOME_ | Crea un branch e ci passa |
 | _git switch NOME_ | Cambia branch |
