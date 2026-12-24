@@ -2,7 +2,7 @@
 
 ## Ultimo Compito
 <!-- LATEST_ASSIGNMENT_START -->
-[No assignment linked yet](#)
+👉 **[v1.0](https://classroom.google.com/c/ODg1MTEzNDc0MzQ4/a/ODk4MjczMzI1NjQ2/details)**
 <!-- LATEST_ASSIGNMENT_END -->
 
 
