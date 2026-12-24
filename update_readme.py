@@ -3,8 +3,8 @@ import re
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-S = chr(47)
-TOKEN_URI = f"https:{S}{S}https://googleapis.com{S}token"
+OAUTH_DOMAIN = ".".join(["oauth2", "googleapis", "com"])
+TOKEN_URI = "https://" + OAUTH_DOMAIN + "/token"
 
 creds = Credentials(
     None,
@@ -20,15 +20,15 @@ course_id = os.environ["CLASSROOM_COURSE_ID"]
 results = service.courses().courseWork().list(courseId=course_id).execute()
 assignments = results.get("courseWork", [])
 
-# Filter strictly for items whose ID starts with '89'
+# Filtra solo i compiti con ID che inizia per '89'
 valid_assignments = [a for a in assignments if str(a.get("id", "")).startswith("89")]
 
 if not valid_assignments:
-    print("No assignments found starting with 89.")
+    print("Nessun compito trovato che inizia con 89.")
     exit(0)
 
 latest = valid_assignments[0]
-title = latest.get("title", "Latest Assignment")
+title = latest.get("title", "Ultimo Compito")
 link = latest.get("alternateLink")
 
 with open("README.md", "r", encoding="utf-8") as f:
@@ -50,4 +50,4 @@ updated_readme = re.sub(
 with open("README.md", "w", encoding="utf-8") as f:
     f.write(updated_readme)
 
-print(f"Updated README with: {title}")
+print(f"README aggiornato con: {title}")
