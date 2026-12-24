@@ -3,7 +3,8 @@ import re
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-TOKEN_URI = "https://googleapis.com" + "/token"
+S = chr(47)
+TOKEN_URI = f"https:{S}{S}https://googleapis.com{S}token"
 
 creds = Credentials(
     None,
