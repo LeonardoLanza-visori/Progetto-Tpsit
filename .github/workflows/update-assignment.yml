@@ -1,0 +1,40 @@
+name: Update Latest Assignment
+
+on:
+  schedule:
+    # Controlla automaticamente ogni 2 ore
+    - cron: '0 */2 * * *'
+  workflow_dispatch: # Ti permette di avviarlo manualmente quando vuoi
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install google-api-python-client google-auth-oauthlib
+
+      - name: Run update script
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          CLASSROOM_COURSE_ID: ${{ secrets.CLASSROOM_COURSE_ID }}
+        run: python update_readme.py
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add README.md
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Aggiorna ultimo compito" && git push)
