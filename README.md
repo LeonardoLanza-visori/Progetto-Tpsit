@@ -92,18 +92,18 @@ Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
 ## Esercizio 1 - v1.0
 Verifica funzionamento _test_api.php_
 > OK  elenco: codice 200
-OK  elenco: almeno 12 elementi
-OK  dettaglio inesistente: 404
-OK  dettaglio esistente: codice 200
-OK  dettaglio esistente: id corretto
-OK  aggiunta valida: codice 201
-OK  aggiunta valida: id ricevuto
-OK  aggiunta non valida: codice 400
-OK  lettura aggiunto: codice 200
-OK  lettura aggiunto: id corretto
-OK  eliminazione: codice 204
-OK  eliminazione ripetuta: codice 404
-OK  statistica app: codice 200
-OK  statistica app: dati ricevuti
-
-Risultato: 14 superati, 0 falliti
+> OK  elenco: almeno 12 elementi
+> OK  dettaglio inesistente: 404
+> OK  dettaglio esistente: codice 200
+> OK  dettaglio esistente: id corretto
+> OK  aggiunta valida: codice 201
+> OK  aggiunta valida: id ricevuto
+> OK  aggiunta non valida: codice 400
+> OK  lettura aggiunto: codice 200
+> OK  lettura aggiunto: id corretto
+> OK  eliminazione: codice 204
+> OK  eliminazione ripetuta: codice 404
+> OK  statistica app: codice 200
+> OK  statistica app: dati ricevuti
+> 
+> Risultato: 14 superati, 0 falliti
