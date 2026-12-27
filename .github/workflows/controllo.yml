@@ -11,3 +11,11 @@ jobs:
         run: find . -name "*.php" -print0 | xargs -0 -r -n1 php -l
       - name: Controllo JSON
         run: find . -name "*.json" -print0 | xargs -0 -r -n1 python3 -m json.tool
+      - name: Preparazione della configurazione
+        run: cp v1.0/servizio_app/config.esempio.php v1.0/servizio_app/config.php
+      - name: Avvio dei servizi e test
+        run: |
+          php -S localhost:8001 -t v1.0/servizio_dati &
+          php -S localhost:8002 -t v1.0/servizio_app &
+          sleep 2
+          php v1.0/test/test_api.php
