@@ -87,3 +87,23 @@ Browser ---> servizio app (8002) (HTTP)---> servizio dati (8001)
 > Dopo aver avviato i due servizi con avvia.bat, premendo Cerca nel browser index.html esegue carica() e invia in parallelo richieste a http://localhost:8001/dati.php e http://localhost:8002/app.php. dati.php legge dati.json e restituisce il risultato in JSON; app.php richiede al servizio dati l’elenco completo e calcola le statistiche. JavaScript converte le risposte JSON e aggiorna la tabella dei libri, le statistiche e la tabella dei generi.
 
 > Nel caso _servizio dati_ non risponda viene gestito con codice 502 (riga 37 a 44 app.php), si gestisce sia la casistica "Servizio dati non raggiungibile" sia "Risposta non valida dal servizio dati"
+
+
+## Esercizio 1 - v1.0
+Verifica funzionamento _test_api.php_
+> OK  elenco: codice 200
+OK  elenco: almeno 12 elementi
+OK  dettaglio inesistente: 404
+OK  dettaglio esistente: codice 200
+OK  dettaglio esistente: id corretto
+OK  aggiunta valida: codice 201
+OK  aggiunta valida: id ricevuto
+OK  aggiunta non valida: codice 400
+OK  lettura aggiunto: codice 200
+OK  lettura aggiunto: id corretto
+OK  eliminazione: codice 204
+OK  eliminazione ripetuta: codice 404
+OK  statistica app: codice 200
+OK  statistica app: dati ricevuti
+
+Risultato: 14 superati, 0 falliti
