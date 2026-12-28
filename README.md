@@ -115,7 +115,7 @@ Verifica funzionamento _test_api.php_
 curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://localhost:8001/dati.php
 
 - Situazione con tutti i campi completi
- 
+ ```text
   HTTP/1.1 201 Created
   Host: localhost:8001
   Date: Mon, 28 Dec 2026 19:27:01 GMT
@@ -125,11 +125,11 @@ curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://
   Access-Control-Allow-Origin: *
 
   {"titolo":"Il nome della rosa","autore":"Umberto Eco","anno":1980,"pagine":512,"disponibile":true,"generi":["giallo","narrativa"],"id":19}
-
+```
 > Da notare, ogni volta che viene eseguito il comando viene eseguita una scrittura automatica su dati.json del contenuto di nuovo.json, pertanto id progredirà.
 
 - Situazione con campo _disponibile_ mancante
-
+```text
   HTTP/1.1 400 Bad Request
   Host: localhost:8001
   Date: Mon, 28 Dec 2026 19:29:52 GMT
@@ -139,4 +139,4 @@ curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://
   Access-Control-Allow-Origin: *
   
   {"errori":["disponibile: valore booleano obbligatorio"]}
-
+```
