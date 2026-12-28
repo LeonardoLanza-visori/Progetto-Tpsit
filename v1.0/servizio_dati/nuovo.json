@@ -1,0 +1,11 @@
+{
+    "titolo": "Il nome della rosa",
+    "autore": "Umberto Eco",
+    "anno": 1980,
+    "pagine": 512,
+    "disponibile": true,
+    "generi": [
+        "giallo",
+        "narrativa"
+    ]
+}
