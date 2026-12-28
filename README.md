@@ -107,3 +107,35 @@ Verifica funzionamento _test_api.php_
 > OK  statistica app: dati ricevuti
 > 
 > Risultato: 14 superati, 0 falliti
+
+
+## Esercizio 2 - v1.0
+
+- Situazione con tutti i campi completi
+ 
+C:\xampp\php\Progetto\Progetto-Tpsit\v1.0\servizio_dati>curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://localhost:8001/dati.php
+HTTP/1.1 201 Created
+Host: localhost:8001
+Date: Mon, 28 Dec 2026 19:27:01 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+
+{"titolo":"Il nome della rosa","autore":"Umberto Eco","anno":1980,"pagine":512,"disponibile":true,"generi":["giallo","narrativa"],"id":19}
+
+> Da notare, ogni volta che viene eseguito il comando viene eseguita una scrittura automatica su dati.json del contenuto di nuovo.json, pertanto id progredirà.
+
+- Situazione con campo _disponibile_ mancante
+
+C:\xampp\php\Progetto\Progetto-Tpsit\v1.0\servizio_dati>curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://localhost:8001/dati.php
+HTTP/1.1 400 Bad Request
+Host: localhost:8001
+Date: Mon, 28 Dec 2026 19:29:52 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+
+{"errori":["disponibile: valore booleano obbligatorio"]}
+
