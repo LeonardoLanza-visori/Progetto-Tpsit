@@ -171,6 +171,9 @@ Access-Control-Allow-Origin: *
 ```
 
 - Situzione 405 (situazione non gestita - esempio con metodo PATCH)
+
+#### Comando
+> curl.exe -i -X PATCH "http://localhost:8001/dati.php?id=13"
 ```
 HTTP/1.1 405 Method Not Allowed
 Host: localhost:8001
