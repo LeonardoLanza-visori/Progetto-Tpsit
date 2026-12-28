@@ -112,7 +112,7 @@ Verifica funzionamento _test_api.php_
 ## Esercizio 2 - v1.0
 
 #### Comando
-curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://localhost:8001/dati.php
+> curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://localhost:8001/dati.php
 
 - Situazione con tutti i campi completi
  ```text
@@ -139,4 +139,46 @@ curl.exe -i -X POST -H "Content-Type: application/json" -d "@nuovo.json" http://
   Access-Control-Allow-Origin: *
   
   {"errori":["disponibile: valore booleano obbligatorio"]}
+```
+
+## Esercizio 3 - v1.0
+
+#### Comando
+> curl.exe -i -X DELETE "http://localhost:8001/dati.php?id=13"
+
+- Situzione 204 (record trovato in _dati.json_ e eliminato con successo)
+```text
+HTTP/1.1 204 No Content
+Host: localhost:8001
+Date: Mon, 28 Dec 2026 19:52:05 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+```
+
+- Situzione 404 (record non trovato in _dati.json_)
+```
+HTTP/1.1 404 Not Found
+Host: localhost:8001
+Date: Mon, 28 Dec 2026 19:52:13 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+
+{"errore":"Libro non trovato"}
+```
+
+- Situzione 405 (situazione non gestita - esempio con metodo PATCH)
+```
+HTTP/1.1 405 Method Not Allowed
+Host: localhost:8001
+Date: Mon, 28 Dec 2026 19:52:29 GMT
+Connection: close
+X-Powered-By: PHP/8.2.12
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+
+{"errore":"Metodo non supportato"}
 ```
